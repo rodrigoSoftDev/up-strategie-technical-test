@@ -1,0 +1,18 @@
+<div class="random-cocktail-button-container">
+  <button 
+    mat-fab 
+    color="accent"
+    class="random-cocktail-fab"
+    (click)="getRandomCocktail()"
+    [disabled]="loading()"
+    matTooltip="Descubrir cóctel aleatorio"
+    matTooltipPosition="left"
+    aria-label="Obtener cóctel aleatorio">
+    
+    @if (loading()) {
+      <mat-spinner diameter="24" class="fab-spinner"></mat-spinner>
+    } @else {
+      <mat-icon>casino</mat-icon>
+    }
+  </button>
+</div>

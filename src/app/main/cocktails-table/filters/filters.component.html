@@ -1,0 +1,45 @@
+<div class="filters-section">
+  <mat-expansion-panel class="filters-panel">
+    <mat-expansion-panel-header>
+      <mat-panel-title>
+        <mat-icon>filter_list</mat-icon>
+        Filtros de Búsqueda
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <!-- Selector de tipo de filtro -->
+    <div class="filter-type-selector">
+      <mat-radio-group [value]="filterType()" (change)="filterType.set($event.value)" class="filter-radio-group">
+        <mat-radio-button value="letter" class="filter-radio">
+          Filtrar por letra
+        </mat-radio-button>
+        <mat-radio-button value="name" class="filter-radio">
+          Buscar por nombre
+        </mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    @if (filterType() === 'letter') {
+    <div class="filter-group">
+      <label class="filter-label">Selecciona una letra:</label>
+      <div class="letter-buttons">
+        @for (letter of alphabet; track letter) {
+        <button mat-raised-button (click)="cocktailQuery.set(letter)">
+          {{ letter }}
+        </button>
+        }
+      </div>
+    </div>
+    }
+
+    @if (filterType() === 'name') {
+    <div class="filter-group">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Buscar cóctel por nombre</mat-label>
+        <input (input)="cocktailQuery.set($event.target.value)" matInput type="text"
+          placeholder="Escribe el nombre del cóctel...">
+      </mat-form-field>
+    </div>
+    }
+  </mat-expansion-panel>
+</div>

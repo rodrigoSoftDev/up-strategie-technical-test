@@ -1,0 +1,79 @@
+<div class="category-modal-container">
+  <!-- Header del modal -->
+  <div class="modal-header">
+    <h2 mat-dialog-title>
+      Categoría: {{ data.category }}
+    </h2>
+    <button mat-icon-button (click)="dialogRef.close()" aria-label="Cerrar modal">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="modal-content">
+    @if (loading()) {
+      <div class="loading-state">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Cargando cócteles de la categoría...</p>
+      </div>
+    }
+
+    @if (!loading() && cocktails().length > 0) {
+      <div class="slider-container">
+        <button 
+          mat-icon-button 
+          class="nav-button prev-button"
+          (click)="goToPrevious()"
+          [disabled]="!canGoPrevious()"
+          aria-label="Cóctel anterior">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <div class="slide-content">
+          @if (currentSlide()) {
+            <mat-card class="cocktail-slide" (click)="navigateToCocktailDetail(currentSlide()!.idDrink)">
+              <div class="slide-image-container">
+                <img 
+                  [src]="currentSlide()!.strDrinkThumb" 
+                  [alt]="currentSlide()!.strDrink"
+                  class="slide-image"
+                  loading="lazy">
+                <div class="image-overlay">
+                  <mat-icon>visibility</mat-icon>
+                  <span>Ver detalles</span>
+                </div>
+              </div>
+              
+              <mat-card-content class="slide-content-info">
+                <h3 class="slide-cocktail-name">{{ currentSlide()!.strDrink }}</h3>
+              </mat-card-content>
+            </mat-card>
+          }
+        </div>
+
+        <button 
+          mat-icon-button 
+          class="nav-button next-button"
+          (click)="goToNext()"
+          [disabled]="!canGoNext()"
+          aria-label="Siguiente cóctel">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+
+
+      <div class="slide-info">
+        <span class="slide-counter">
+          {{ currentSlideIndex() + 1 }} de {{ cocktails().length }}
+        </span>
+      </div>
+    }
+
+    @if (!loading() && cocktails().length === 0) {
+      <div class="empty-state">
+        <mat-icon class="empty-icon">local_bar</mat-icon>
+        <h3>No se encontraron cócteles</h3>
+        <p>No hay cócteles disponibles en la categoría "{{ data.category }}"</p>
+      </div>
+    }
+  </div>
+</div>

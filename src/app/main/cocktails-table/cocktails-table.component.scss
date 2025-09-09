@@ -1,0 +1,623 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: rgb(214, 214, 214);
+  padding: 1rem 2rem;
+}
+
+.cocktails-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.header {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  color: white;
+  padding: 1rem 2rem;
+  text-align: center;
+  
+  h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.7rem;
+    font-weight: 500;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.loading-state {
+  padding: 1rem 2rem;
+  text-align: center;
+  color: #6c757d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  
+  p {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+}
+
+.empty-state {
+  margin: 2rem;
+  
+  .empty-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+    
+    .empty-icon {
+      font-size: 4rem;
+      width: 4rem;
+      height: 4rem;
+      opacity: 0.5;
+      color: #6c757d;
+    }
+    
+    h3 {
+      margin: 0;
+      color: #495057;
+      font-size: 1.5rem;
+    }
+    
+    p {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #6c757d;
+    }
+  }
+}
+
+// Tabla
+.table-container {
+  padding: 1rem 2rem;
+}
+
+.cocktails-table {
+  width: 100%;
+  background: white;
+  
+  th {
+    color: #373737;
+    padding: 1rem;
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  td {
+    padding: 1rem;
+    border-bottom: 1px solid #f1f3f4;
+    vertical-align: middle;
+  }
+  
+  .cocktail-row {
+    transition: background 0.3s ease;
+    
+    &:hover {
+      background: #f8f9ff;
+    }
+    
+    &:last-child td {
+      border-bottom: none;
+    }
+  }
+}
+
+// Celdas específicas
+.id-cell {
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  color: #667eea;
+  width: 80px;
+}
+
+.image-cell {
+  width: 80px;
+}
+
+.cocktail-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.name-cell {
+  min-width: 200px;
+  
+  .cocktail-name {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.25rem;
+  }
+  
+  .alternate-name {
+    font-size: 0.85rem;
+    color: #6c757d;
+    font-style: italic;
+  }
+}
+
+.category-cell {
+  font-weight: 500;
+  color: #495057;
+}
+
+.alcoholic-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ingredients-btn {
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: linear-gradient(135deg, #0984e3, #74b9ff);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(116, 185, 255, 0.4);
+  }
+}
+
+.date-cell {
+  font-size: 0.9rem;
+  color: #6c757d;
+  font-family: 'Courier New', monospace;
+}
+
+// Modal
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 2rem;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: white;
+  border-radius: 20px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 20px 20px 0 0;
+  
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  
+  .close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+.cocktail-info {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.modal-cocktail-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.cocktail-details {
+  flex: 1;
+  
+  p {
+    margin: 0.5rem 0;
+    color: #495057;
+    
+    strong {
+      color: #2c3e50;
+    }
+  }
+}
+
+.ingredients-section, .instructions-section {
+  margin-bottom: 1.5rem;
+  
+  h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+}
+
+.ingredients-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ingredient-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+  
+  .ingredient-name {
+    font-weight: 600;
+    color: #2c3e50;
+  }
+  
+  .ingredient-measure {
+    color: #6c757d;
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+}
+
+.instructions {
+  line-height: 1.6;
+  color: #495057;
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid #28a745;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  :host {
+    padding: 1rem;
+  }
+  
+  .header h1 {
+    font-size: 2rem;
+  }
+  
+  .filters-section {
+    padding: 1rem;
+  }
+  
+  .letter-buttons {
+    justify-content: center;
+  }
+  
+  .letter-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 0.9rem;
+  }
+  
+  .table-container {
+    padding: 1rem;
+    overflow-x: auto;
+  }
+  
+  .cocktails-table {
+    min-width: 800px;
+    
+    th, td {
+      padding: 0.75rem 0.5rem;
+      font-size: 0.85rem;
+    }
+  }
+  
+  .cocktail-image {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .cocktail-info {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .modal-cocktail-image {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 1.5rem 1rem;
+    
+    h1 {
+      font-size: 1.75rem;
+    }
+    
+    p {
+      font-size: 1rem;
+    }
+  }
+  
+  .letter-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 0.8rem;
+  }
+  
+  .search-input {
+    padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+  }
+  
+  .cocktails-table {
+    th, td {
+      padding: 0.5rem 0.25rem;
+      font-size: 0.8rem;
+    }
+  }
+  
+  .cocktail-image {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+// Estilos específicos para Material Design
+.cocktails-table {
+  // Estilos para las celdas de imagen
+  .cocktail-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  // Estilos para el nombre del cóctel
+  .cocktail-name {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.25rem;
+  }
+  
+  .alternate-name {
+    font-size: 0.875rem;
+    color: #666;
+    font-style: italic;
+  }
+  
+  // Estilos para el botón del ID
+  .id-button {
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+  
+  // Estilos para el botón de categoría
+  .category-button {
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    
+    &:hover {
+      transform: scale(1.05);
+      background-color: rgba(102, 126, 234, 0.1);
+    }
+  }
+}
+
+::ng-deep {  
+  .mat-mdc-table {
+    .mat-mdc-header-row {
+      .mat-mdc-header-cell {
+        color: white;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+    
+    .mat-mdc-row {
+      &:hover {
+        background: #f8f9ff;
+      }
+    }
+    
+    .mat-mdc-cell {
+      border-bottom: 1px solid #f1f3f4;
+    }
+  }
+  
+  .category-modal-panel {
+    .mat-mdc-dialog-container {
+      padding: 0;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+  }
+  
+  // Estilos para el modal de ingredientes
+  .ingredients-modal-panel {
+    .mat-mdc-dialog-container {
+      padding: 0;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+  }
+}
+
+.stats-section {
+  margin-top: 2rem;
+  padding: 0 2rem 2rem 2rem;
+  
+  .stats-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #333;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 1.5rem 0;
+    
+    mat-icon {
+      color: #667eea;
+    }
+  }
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+  
+  .stat-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+    
+    &.alcoholic {
+      border-left-color: #c62828;
+      
+      .stat-icon {
+        background: linear-gradient(135deg, #ffebee, #ffcdd2);
+        color: #c62828;
+      }
+    }
+    
+    &.non-alcoholic {
+      border-left-color: #2e7d32;
+      
+      .stat-icon {
+        background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+        color: #2e7d32;
+      }
+    }
+    
+    &.total {
+      border-left-color: #667eea;
+      
+      .stat-icon {
+        background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+        color: #667eea;
+      }
+    }
+    
+    .stat-content {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.5rem 0;
+    }
+    
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      
+      mat-icon {
+        font-size: 2rem;
+        width: 2rem;
+        height: 2rem;
+      }
+    }
+    
+    .stat-info {
+      flex: 1;
+      
+      .stat-number {
+        margin: 0 0 0.25rem 0;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #333;
+        line-height: 1;
+      }
+      
+      .stat-label {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #666;
+        font-weight: 500;
+      }
+    }
+  }
+}

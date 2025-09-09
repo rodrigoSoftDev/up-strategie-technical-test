@@ -1,0 +1,143 @@
+<div class="cocktail-detail-container">
+  <!-- Botón de regreso -->
+  <div class="back-button">
+    <button mat-raised-button color="primary" (click)="router.navigate(['/'])">
+      <mat-icon>arrow_back</mat-icon>
+      Volver al catálogo
+    </button>
+  </div>
+
+  <!-- Estado de carga -->
+  @if (loading()) {
+    <div class="loading-state">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Cargando detalles del cóctel...</p>
+    </div>
+  }
+
+  <!-- Detalles del cóctel -->
+  @if (!loading() && cocktail()) {
+    <div class="cocktail-detail-content">
+      <!-- Header con imagen y información básica -->
+      <mat-card class="cocktail-header">
+        <mat-card-content>
+          <div class="header-content">
+            <div class="cocktail-image-container">
+              <img 
+                [src]="cocktail()!.strDrinkThumb" 
+                [alt]="cocktail()!.strDrink"
+                class="cocktail-image">
+            </div>
+            
+            <div class="cocktail-basic-info">
+              <h1 class="cocktail-title">{{ cocktail()!.strDrink }}</h1>
+              
+              @if (cocktail()!.strDrinkAlternate) {
+                <h2 class="alternate-title">{{ cocktail()!.strDrinkAlternate }}</h2>
+              }
+              
+              <div class="cocktail-tags">
+                <mat-chip-set>
+                  <mat-chip 
+                    [class.alcoholic]="cocktail()!.strAlcoholic === 'Alcoholic'"
+                    [class.non-alcoholic]="cocktail()!.strAlcoholic === 'Non alcoholic'">
+                    {{ cocktail()!.strAlcoholic }}
+                  </mat-chip>
+                  <mat-chip color="accent">{{ cocktail()!.strCategory }}</mat-chip>
+                  @if (cocktail()!.strGlass) {
+                    <mat-chip>{{ cocktail()!.strGlass }}</mat-chip>
+                  }
+                </mat-chip-set>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Información detallada -->
+      <div class="detail-sections">
+        <!-- Ingredientes -->
+        <mat-card class="detail-card">
+          <mat-card-header>
+            <mat-card-title>
+              <mat-icon>restaurant</mat-icon>
+              Ingredientes y Medidas
+            </mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="ingredients-list">
+              @for (item of ingredients(); track item.ingredient) {
+                <div class="ingredient-item">
+                  <div class="ingredient-info">
+                    <span class="ingredient-name">{{ item.ingredient }}</span>
+                    @if (item.measure) {
+                      <span class="ingredient-measure">{{ item.measure }}</span>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Instrucciones -->
+        @if (cocktail()!.strInstructions) {
+          <mat-card class="detail-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>menu_book</mat-icon>
+                Instrucciones
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <!-- Selector de idioma -->
+              <div class="language-selector">
+                <mat-form-field appearance="outline" class="language-field">
+                  <mat-label>Idioma de las instrucciones</mat-label>
+                  <mat-select 
+                    [value]="selectedLanguage()" 
+                    (selectionChange)="selectedLanguage.set($event.value)">
+                    @for (lang of availableLanguages; track lang.code) {
+                      <mat-option [value]="lang.code">
+                        <span class="language-option">
+                          <span class="name">{{ lang.name }}</span>
+                        </span>
+                      </mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              
+              <!-- Instrucciones en el idioma seleccionado -->
+              <p class="instructions">{{ currentInstructions() }}</p>
+            </mat-card-content>
+          </mat-card>
+        }
+
+        <!-- Información adicional -->
+        <mat-card class="detail-card">
+          <mat-card-header>
+            <mat-card-title>
+              <mat-icon>info</mat-icon>
+              Información Adicional
+            </mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="additional-info">
+              <div class="info-item">
+                <strong>ID del Cóctel:</strong>
+                <span>{{ cocktail()!.idDrink }}</span>
+              </div>
+              @if (cocktail()!.dateModified) {
+                <div class="info-item">
+                  <strong>Última Modificación:</strong>
+                  <span>{{ cocktail()!.dateModified | formatDate }}</span>
+                </div>
+              }
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  }
+</div>

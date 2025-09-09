@@ -1,0 +1,70 @@
+<div class="ingredients-modal-container">
+  <div class="modal-header">
+    <h2 mat-dialog-title>
+      Ingredientes de {{ data.cocktail.strDrink }}
+    </h2>
+    <button mat-icon-button (click)="closeModal()" aria-label="Cerrar modal">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="modal-content">
+    <mat-card class="cocktail-info-card">
+      <div class="cocktail-info-content">
+        <div class="cocktail-image-container">
+          <img 
+            [src]="data.cocktail.strDrinkThumb" 
+            [alt]="data.cocktail.strDrink"
+            class="cocktail-image">
+        </div>
+        
+        <div class="cocktail-details">
+          <h3 class="cocktail-name">{{ data.cocktail.strDrink }}</h3>
+          
+          @if (data.cocktail.strDrinkAlternate) {
+            <p class="alternate-name">{{ data.cocktail.strDrinkAlternate }}</p>
+          }
+          
+          <div class="cocktail-tags">
+            <mat-chip-set>
+              <mat-chip 
+                [class.alcoholic]="data.cocktail.strAlcoholic === 'Alcoholic'"
+                [class.non-alcoholic]="data.cocktail.strAlcoholic === 'Non alcoholic'">
+                {{ data.cocktail.strAlcoholic }}
+              </mat-chip>
+              <mat-chip color="accent">{{ data.cocktail.strCategory }}</mat-chip>
+              @if (data.cocktail.strGlass) {
+                <mat-chip>{{ data.cocktail.strGlass }}</mat-chip>
+              }
+            </mat-chip-set>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-divider></mat-divider>
+
+    <div class="ingredients-section">
+      <h3 class="section-title">
+        Ingredientes y Medidas
+      </h3>
+      
+      <div class="ingredients-list">
+        @for (item of getIngredientsList(data.cocktail); track item.ingredient) {
+          <mat-card class="ingredient-card">
+            <mat-card-content>
+              <div class="ingredient-content">
+                <div class="ingredient-info">
+                  <span class="ingredient-name">{{ item.ingredient }}</span>
+                  @if (item.measure) {
+                    <span class="ingredient-measure">{{ item.measure }}</span>
+                  }
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    </div>
+  </div>
+</div>

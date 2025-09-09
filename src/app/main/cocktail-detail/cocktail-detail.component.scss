@@ -1,0 +1,318 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: rgb(214, 214, 214);
+  padding: 1rem 2rem;
+}
+
+.cocktail-detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.back-button {
+  margin-bottom: 2rem;
+  
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+// Estados de carga y error
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 4rem 2rem;
+  text-align: center;
+  color: #6c757d;
+  
+  p {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+}
+
+.error-state {
+  margin: 2rem 0;
+  
+  .error-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+    
+    .error-icon {
+      font-size: 3rem;
+      width: 3rem;
+      height: 3rem;
+    }
+    
+    h2 {
+      margin: 0;
+      color: #495057;
+    }
+    
+    p {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #6c757d;
+    }
+  }
+}
+
+// Contenido principal
+.cocktail-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+// Header del cóctel
+.cocktail-header {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  
+  .header-content {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    
+    @media (max-width: 768px) {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+  
+  .cocktail-image-container {
+    flex-shrink: 0;
+    
+    .cocktail-image {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      
+      @media (max-width: 768px) {
+        width: 150px;
+        height: 150px;
+      }
+    }
+  }
+  
+  .cocktail-basic-info {
+    flex: 1;
+    
+    .cocktail-title {
+      margin: 0 0 0.5rem 0;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #333;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      
+      @media (max-width: 768px) {
+        font-size: 2rem;
+      }
+    }
+    
+    .alternate-title {
+      margin: 0 0 1.5rem 0;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #666;
+      font-style: italic;
+      
+      @media (max-width: 768px) {
+        font-size: 1.25rem;
+      }
+    }
+    
+    .cocktail-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  }
+}
+
+// Secciones de detalles
+.detail-sections {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.detail-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  
+  mat-card-header {
+    mat-card-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #333;
+      font-size: 1.25rem;
+      font-weight: 600;
+      
+      mat-icon {
+        color: #667eea;
+      }
+    }
+  }
+  
+  mat-card-content {
+    padding-top: 1rem;
+  }
+}
+
+// Lista de ingredientes
+.ingredients-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ingredient-item {
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  transition: all 0.3s ease;
+    
+  .ingredient-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    
+    @media (max-width: 480px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }
+  
+  .ingredient-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 1.1rem;
+  }
+  
+  .ingredient-measure {
+    color: #666;
+    font-size: 0.95rem;
+    background: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    border: 1px solid #dee2e6;
+  }
+}
+
+// Instrucciones
+.instructions {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333;
+  margin: 0;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border-left: 4px solid #28a745;
+}
+
+// Información adicional
+.additional-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  
+  @media (max-width: 480px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  
+  strong {
+    color: #333;
+    font-weight: 600;
+  }
+  
+  span {
+    color: #666;
+  }
+}
+
+// Selector de idioma
+.language-selector {
+  margin-bottom: 1.5rem;
+  
+  .language-field {
+    width: 100%;
+    max-width: 300px;
+    
+    ::ng-deep {
+      .mat-mdc-form-field-subscript-wrapper {
+        display: none;
+      }
+      
+      .mat-mdc-form-field-focus-overlay {
+        background-color: transparent;
+      }
+    }
+  }
+}
+
+// Opciones del selector de idioma
+::ng-deep {
+  .language-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    
+    .flag {
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+    }
+    
+    .name {
+      font-weight: 500;
+    }
+  }
+  
+  .mat-mdc-select-panel {
+    .mat-mdc-option {
+      padding: 0.75rem 1rem;
+      
+      &:hover {
+        background-color: #f8f9fa;
+      }
+      
+      &.mdc-list-item--selected {
+        background-color: #e3f2fd;
+        color: #1976d2;
+      }
+    }
+  }
+}
